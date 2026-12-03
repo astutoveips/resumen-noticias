@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Resumen de noticias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f4f2;
+        --surface: #ffffff;
+        --ink: #16130f;
+        --ink-soft: #57534b;
+        --line: #ddd9d2;
+        --accent: #c8102e;
+        --accent-ink: #ffffff;
+        --accent-soft: #fbe9ec;
+        --track: #e3e0da;
+        --shadow: 0 10px 30px rgba(22, 19, 15, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121110;
+          --surface: #1c1a18;
+          --ink: #f2efe9;
+          --ink-soft: #a8a29a;
+          --line: #33302c;
+          --accent: #e8324c;
+          --accent-ink: #ffffff;
+          --accent-soft: #3a1620;
+          --track: #2c2926;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 30rem;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 2.5rem;
+      }
+      .cover {
+        margin: 0 auto 1.15rem;
+        max-width: 19rem;
+      }
+      .cover img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .kicker::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: var(--accent);
+      }
+      h1 {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 2rem;
+        line-height: 1.08;
+        font-weight: 700;
+        margin: 0.55rem 0 0.4rem;
+      }
+      .meta {
+        margin: 0 0 1.1rem;
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+      /* Barra de reproductor de audio */
+      .player-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 1rem 1rem 0.85rem;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+      .play-btn {
+        flex: none;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        border: none;
+        background: var(--accent);
+        color: var(--accent-ink);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        padding: 0;
+      }
+      .play-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      .play-btn svg { width: 1.7rem; height: 1.7rem; display: block; }
+      .play-btn .icon-pause { display: none; }
+      .play-btn.playing .icon-play { display: none; }
+      .play-btn.playing .icon-pause { display: block; }
+      .now {
+        flex: 1;
+        min-width: 0;
+      }
+      .now .label {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 0.2rem;
+      }
+      .now .title {
+        display: block;
+        font-family: "Source Serif 4", Georgia, serif;
+        font-weight: 700;
+        font-size: 1.15rem;
+        line-height: 1.2;
+      }
+      /* Barra de progreso con marcas de corte (también se puede tocar para saltar) */
+      .scrub {
+        position: relative;
+        height: 2.25rem;
+        margin: 0.55rem 0 0;
+        cursor: pointer;
+        touch-action: none;
+      }
+      .scrub .rail {
+        position: absolute;
+        left: 0; right: 0; top: 50%;
+        height: 6px;
+        transform: translateY(-50%);
+        background: var(--track);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .scrub .fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+      }
+      .scrub .tick {
+        position: absolute;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: var(--surface);
+        border: 3px solid var(--ink-soft);
+      }
+      .scrub .tick.on { border-color: var(--accent); background: var(--accent); }
+      .times {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        font-variant-numeric: tabular-nums;
+      }
+      /* Siguiente noticia y velocidad de reproducción */
+      .player-tools {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 0.85rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--line);
+      }
+      .next-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        border: 2px solid var(--accent);
+        background: transparent;
+        color: var(--accent);
+        font: inherit;
+        font-weight: 800;
+        font-size: 0.9rem;
+        padding: 0.5rem 0.9rem;
+        border-radius: 999px;
+        min-height: 2.6rem;
+        cursor: pointer;
+      }
+      .next-btn svg { width: 1rem; height: 1rem; display: block; }
+      .next-btn:not(:disabled):hover { background: var(--accent); color: var(--accent-ink); }
+      .next-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      .next-btn:disabled { opacity: 0.4; cursor: default; }
+      .speed {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .speed .sp-label {
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-right: 0.1rem;
+      }
+      .sp-btn {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        padding: 0.4rem 0.65rem;
+        border-radius: 999px;
+        min-height: 2.4rem;
+        cursor: pointer;
+      }
+      .sp-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .sp-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      h2 {
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 1.6rem 0 0.6rem;
+      }
+      .chapters {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .chapter {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        text-align: left;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.8rem 0.9rem;
+        min-height: 4rem;
+        cursor: pointer;
+        font: inherit;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .chapter:hover { border-color: var(--accent); }
+      .chapter:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .chapter .badge {
+        flex: none;
+        background: var(--ink);
+        color: var(--bg);
+        font-weight: 800;
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+        padding: 0.45rem 0.6rem;
+        border-radius: 8px;
+        min-width: 3.6rem;
+        text-align: center;
+      }
+      .chapter .txt {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .chapter .name {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-weight: 700;
+        font-size: 1.08rem;
+        line-height: 1.2;
+      }
+      .chapter .desc {
+        font-size: 0.88rem;
+        font-weight: 400;
+        line-height: 1.45;
+        color: var(--ink-soft);
+      }
+      .chapter .go {
+        flex: none;
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+      }
+      .chapter .go svg { width: 1rem; height: 1rem; display: block; }
+      .chapter.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+      .chapter.active .badge { background: var(--accent); color: var(--accent-ink); }
+      .chapter.active .go { background: var(--accent); color: var(--accent-ink); }
+      .hint {
+        margin: 1rem 0 0;
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+        line-height: 1.45;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .chapter { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <figure class="cover">
+        <img src="portada.jpg" alt="Portada del periódico Mural del miércoles 2 de diciembre de 2026, con el titular «Revela UIF evasión y apuestas de Taddei»" width="600" height="1124" />
+      </figure>
+      <div class="kicker">Síntesis miércoles 2 diciembre 2026</div>
+      <h1>Resumen de noticias</h1>
+      <p class="meta">El resumen completo dura 20:08 y trae 6 noticias. Aprieta una y el audio salta directo a ella.</p>
+
+      <section class="player-card" aria-label="Reproductor de audio">
+        <audio id="player" preload="metadata">
+          <source src="resumen.m4a" type="audio/mp4" />
+          Tu navegador no puede reproducir este audio.
+        </audio>
+        <div class="controls">
+          <button type="button" class="play-btn" id="playBtn" aria-label="Reproducir">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <div class="now">
+            <span class="label">Vas en</span>
+            <span class="title" id="nowTitle">Manejaba millones de pesos con tarjetas prepagadas</span>
+          </div>
+        </div>
+        <div class="scrub" id="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="1208" aria-valuenow="0" tabindex="0">
+          <div class="rail"><div class="fill" id="fill"></div></div>
+        </div>
+        <div class="times"><span id="tNow">0:00</span><span>20:08</span></div>
+        <div class="player-tools">
+          <div class="speed" role="group" aria-label="Velocidad de reproducción">
+            <span class="sp-label" id="spLabel">Velocidad</span>
+            <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
+            <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
+            <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
+          </div>
+          <button type="button" class="next-btn" id="nextBtn">
+            Siguiente noticia
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5.5v13l8.5-6.5zM16 5h3v14h-3z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <h2>Ir directo a una noticia</h2>
+      <ul class="chapters" id="chapterList"></ul>
+
+      <p class="hint">También puedes moverte tocando la barra de avance. Los puntos sobre la barra marcan dónde empieza cada corte.</p>
+    </main>
+
+    <script>
+      var CHAPTERS = [
+        { t: 0, label: "00:00", title: "Manejaba millones de pesos con tarjetas prepagadas",
+          desc: "La UIF denunció ante la FGR a Guadalupe Tadei: apostadora de casinos, operaciones millonarias con vales y tarjetas prepagadas, y nunca pagó impuestos como persona física." },
+        { t: 283, label: "04:43", title: "Echa España a la izquierda, vuelve el PP, aliado a Vox",
+          desc: "El PP ganó las elecciones en España y la derecha lo festejó en las calles de Madrid; ahora tratará de formar gobierno con Vox." },
+        { t: 370, label: "06:10", title: "Improvisan empresas debido a jornada corta",
+          desc: "A semanas de que la jornada baje de 48 a 46 horas semanales, hay empresas que aún no saben cómo ajustar sus turnos ni cuánto les va a costar el cambio." },
+        { t: 483, label: "08:03", title: "Alertan vecinos del fraccionamiento Revolución, en Tlaquepaque, por riesgo de hundimiento",
+          desc: "Un socavón de varios metros por una fuga de agua ya dañó hasta las banquetas; los vecinos alertan por riesgo de hundimiento." },
+        { t: 681, label: "11:21", title: "De política y cosas peores, por Catón",
+          desc: "Columna de opinión de Catón." },
+        { t: 929, label: "15:29", title: "¿Jáquemate por? Sergio Sarmiento",
+          desc: "Columna sobre la FIL: Sheinbaum la descalifica como espacio derechista, aunque su programa reúne voces diversas." }
+      ];
+      var DURATION = 1208;
+
+      var player = document.getElementById("player");
+      var list = document.getElementById("chapterList");
+      var playBtn = document.getElementById("playBtn");
+      var nextBtn = document.getElementById("nextBtn");
+      var spBtns = Array.prototype.slice.call(document.querySelectorAll(".sp-btn"));
+      var nowTitle = document.getElementById("nowTitle");
+      var fill = document.getElementById("fill");
+      var scrub = document.getElementById("scrub");
+      var tNow = document.getElementById("tNow");
+
+      var buttons = [];
+      var ticks = [];
+
+      CHAPTERS.forEach(function (ch, i) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chapter";
+        btn.setAttribute("aria-label", "Saltar al minuto " + ch.label + ": " + ch.title);
+        btn.innerHTML =
+          '<span class="badge">' + ch.label + "</span>" +
+          '<span class="txt"><span class="name"></span><span class="desc"></span></span>' +
+          '<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>';
+        btn.querySelector(".name").textContent = ch.title;
+        btn.querySelector(".desc").textContent = ch.desc;
+        btn.addEventListener("click", function () { jumpTo(ch.t); });
+        li.appendChild(btn);
+        list.appendChild(li);
+        buttons.push(btn);
+
+        var tick = document.createElement("span");
+        tick.className = "tick";
+        tick.style.left = (ch.t / DURATION) * 100 + "%";
+        scrub.appendChild(tick);
+        ticks.push(tick);
+      });
+
+      playBtn.addEventListener("click", function () {
+        if (player.paused || player.ended) {
+          var p = player.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          player.pause();
+        }
+      });
+
+      nextBtn.addEventListener("click", function () {
+        var idx = currentChapterIndex(player.currentTime || 0);
+        if (idx < CHAPTERS.length - 1) jumpTo(CHAPTERS[idx + 1].t);
+      });
+
+      spBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          player.playbackRate = parseFloat(b.getAttribute("data-rate"));
+          spBtns.forEach(function (x) { x.classList.toggle("on", x === b); });
+        });
+      });
+
+      function jumpTo(seconds) {
+        var go = function () {
+          player.currentTime = seconds;
+          var p = player.play();
+          if (p && p.catch) p.catch(function () {});
+        };
+        if (player.readyState >= 1) { go(); }
+        else { player.addEventListener("loadedmetadata", go, { once: true }); player.load(); }
+      }
+
+      function fmt(s) {
+        s = Math.max(0, Math.floor(s));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function currentChapterIndex(time) {
+        var idx = -1;
+        CHAPTERS.forEach(function (ch, i) { if (time >= ch.t) idx = i; });
+        return idx;
+      }
+
+      function refresh() {
+        var time = player.currentTime || 0;
+        var dur = player.duration || DURATION;
+        var idx = currentChapterIndex(time);
+        var playing = !player.paused && !player.ended;
+        buttons.forEach(function (b, i) { b.classList.toggle("active", i === idx); });
+        nextBtn.disabled = idx >= CHAPTERS.length - 1;
+        ticks.forEach(function (tk, i) { tk.classList.toggle("on", i <= idx); });
+        nowTitle.textContent = idx === -1 ? "Manejaba millones de pesos con tarjetas prepagadas" : CHAPTERS[idx].title;
+        playBtn.classList.toggle("playing", playing);
+        playBtn.setAttribute("aria-label", playing ? "Pausar" : "Reproducir");
+        fill.style.width = (dur ? (time / dur) * 100 : 0) + "%";
+        tNow.textContent = fmt(time);
+        scrub.setAttribute("aria-valuenow", Math.floor(time));
+        scrub.setAttribute("aria-valuetext", fmt(time) + " de " + fmt(dur));
+      }
+
+      player.addEventListener("timeupdate", refresh);
+      player.addEventListener("play", refresh);
+      player.addEventListener("pause", refresh);
+      player.addEventListener("ended", refresh);
+      player.addEventListener("loadedmetadata", refresh);
+
+      function seekFromEvent(e) {
+        var rect = scrub.getBoundingClientRect();
+        var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+        var ratio = Math.min(1, Math.max(0, x / rect.width));
+        var dur = player.duration || DURATION;
+        player.currentTime = ratio * dur;
+        refresh();
+      }
+      var scrubbing = false;
+      scrub.addEventListener("pointerdown", function (e) {
+        scrubbing = true;
+        scrub.setPointerCapture(e.pointerId);
+        seekFromEvent(e);
+      });
+      scrub.addEventListener("pointermove", function (e) { if (scrubbing) seekFromEvent(e); });
+      scrub.addEventListener("pointerup", function () { scrubbing = false; });
+      scrub.addEventListener("keydown", function (e) {
+        var step = e.shiftKey ? 30 : 10;
+        if (e.key === "ArrowRight") { player.currentTime = Math.min(player.currentTime + step, player.duration || DURATION); e.preventDefault(); }
+        if (e.key === "ArrowLeft") { player.currentTime = Math.max(player.currentTime - step, 0); e.preventDefault(); }
+      });
+
+      refresh();
+    </script>
+  </body>
+</html>
