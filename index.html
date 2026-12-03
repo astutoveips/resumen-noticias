@@ -290,6 +290,38 @@
         color: var(--ink-soft);
         margin: 1.6rem 0 0.6rem;
       }
+      /* Lista de notas plegable (solo Informador y Mural) */
+      .chapters-details {
+        margin-top: 1.6rem;
+      }
+      .chapters-details summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.8rem 0.9rem;
+        min-height: 3.2rem;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .chapters-details summary::-webkit-details-marker { display: none; }
+      .chapters-details summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .chapters-details summary .arrow {
+        flex: none;
+        font-size: 1rem;
+        line-height: 1;
+        transition: transform 0.15s ease;
+      }
+      .chapters-details[open] summary .arrow { transform: rotate(180deg); }
+      .chapters-details .chapters { margin-top: 0.6rem; }
       .chapters {
         list-style: none;
         margin: 0;
@@ -434,8 +466,10 @@
           </div>
         </div>
 
-        <h2>Ir directo a una noticia</h2>
-        <ul class="chapters"></ul>
+        <details class="chapters-details">
+          <summary><span>Ir directo a una noticia · 3 notas</span><span class="arrow" aria-hidden="true">▾</span></summary>
+          <ul class="chapters"></ul>
+        </details>
 
               </section>
 
@@ -481,8 +515,10 @@
           </div>
         </div>
 
-        <h2>Ir directo a una noticia</h2>
-        <ul class="chapters"></ul>
+        <details class="chapters-details">
+          <summary><span>Ir directo a una noticia · 4 notas</span><span class="arrow" aria-hidden="true">▾</span></summary>
+          <ul class="chapters"></ul>
+        </details>
 
               </section>
 
