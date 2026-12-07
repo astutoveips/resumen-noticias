@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Resumen de noticias</title>
-    <meta name="description" content="Escucha los resúmenes en audio de El Informador, Mural y más periódicos de Jalisco. Jueves 3 de diciembre de 2026." />
+    <title>Síntesis Digital de Jalisco — Lunes 7 de diciembre de 2026</title>
+    <meta name="description" content="Escucha los resúmenes en audio de El Informador, Mural, Milenio, NTR, El Occidental y más periódicos de Jalisco. Lunes 7 de diciembre de 2026." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://astutoveips.github.io/resumen-noticias/" />
-    <meta property="og:title" content="Resumen de noticias" />
-    <meta property="og:description" content="Escucha los resúmenes en audio de El Informador, Mural y más periódicos de Jalisco. Jueves 3 de diciembre de 2026." />
+    <meta property="og:title" content="Síntesis Digital de Jalisco" />
+    <meta property="og:description" content="Escucha los resúmenes en audio de El Informador, Mural, Milenio, NTR, El Occidental y más periódicos de Jalisco. Lunes 7 de diciembre de 2026." />
     <meta property="og:image" content="https://astutoveips.github.io/resumen-noticias/portada-compartir.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Resumen de noticias" />
-    <meta name="twitter:description" content="Escucha los resúmenes en audio de El Informador, Mural y más periódicos de Jalisco. Jueves 3 de diciembre de 2026." />
+    <meta name="twitter:title" content="Síntesis Digital de Jalisco" />
+    <meta name="twitter:description" content="Escucha los resúmenes en audio de El Informador, Mural, Milenio, NTR, El Occidental y más periódicos de Jalisco. Lunes 7 de diciembre de 2026." />
     <meta name="twitter:image" content="https://astutoveips.github.io/resumen-noticias/portada-compartir.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -63,7 +63,55 @@
         margin: 0 auto;
         padding: 1.25rem 1rem 2.5rem;
       }
-      /* Mini menú para brincar directo a cada resumen */
+      /* Encabezado: imagen completa, sin recorte */
+      .hero {
+        margin: 0 0 1.1rem;
+      }
+      .hero img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+      .site-title {
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 2.15rem;
+        line-height: 1.05;
+        font-weight: 700;
+        text-align: center;
+        margin: 0 0 0.35rem;
+      }
+      .site-date {
+        margin: 0 0 1.2rem;
+        text-align: center;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      /* Botón para escuchar todos los resúmenes seguidos */
+      .play-all {
+        display: block;
+        width: 100%;
+        border: none;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font: inherit;
+        font-weight: 800;
+        font-size: 1rem;
+        padding: 0.85rem 1rem;
+        border-radius: 999px;
+        min-height: 3rem;
+        cursor: pointer;
+        margin: 0 0 1.4rem;
+        box-shadow: var(--shadow);
+      }
+      .play-all:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      .play-all.active { background: var(--ink); color: var(--bg); }
+      /* Mini menú compacto para brincar directo a cada resumen */
       .menu {
         margin-bottom: 1.5rem;
       }
@@ -82,24 +130,40 @@
         padding: 0;
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: 0.4rem;
       }
       .menu a {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
         border: 1px solid var(--line);
         background: var(--surface);
         color: var(--ink);
         text-decoration: none;
         font-weight: 700;
-        font-size: 0.88rem;
-        padding: 0.55rem 0.85rem;
+        font-size: 0.78rem;
+        padding: 0.35rem 0.6rem;
         border-radius: 999px;
-        min-height: 2.6rem;
-        line-height: 1.45;
+        min-height: 2.2rem;
+        line-height: 1.3;
       }
       .menu a:hover { border-color: var(--accent); color: var(--accent); }
       .menu a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-      /* Cada resumen es una sección; los siguientes se agregan abajo */
+      .menu .dot {
+        flex: none;
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+      }
+      .menu a .heard-mark {
+        display: none;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .menu a.listened .heard-mark { display: inline; }
+      /* Cada resumen es una sección; los siguientes se agregan abajo.
+         Cada sección usa el color de su periódico (--paper). */
+      .resumen { --accent: var(--paper, #c8102e); }
       .resumen + .resumen {
         margin-top: 3rem;
         padding-top: 2.25rem;
@@ -133,13 +197,33 @@
         height: 2px;
         background: var(--accent);
       }
+      .title-row {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin: 0.55rem 0 0.4rem;
+      }
       .resumen-title {
         font-family: "Source Serif 4", Georgia, serif;
         font-size: 2rem;
         line-height: 1.08;
         font-weight: 700;
-        margin: 0.55rem 0 0.4rem;
+        margin: 0;
       }
+      .heard-badge {
+        display: none;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border: 1.5px solid var(--accent);
+        border-radius: 999px;
+        padding: 0.25rem 0.55rem;
+        white-space: nowrap;
+      }
+      .resumen.listened .heard-badge { display: inline-block; }
       .meta {
         margin: 0 0 1.1rem;
         color: var(--ink-soft);
@@ -196,7 +280,7 @@
         font-size: 1.15rem;
         line-height: 1.2;
       }
-      /* Barra de progreso con marcas de corte (también se puede tocar para saltar) */
+      /* Barra de progreso (también se puede tocar para saltar) */
       .scrub {
         position: relative;
         height: 2.25rem;
@@ -302,7 +386,15 @@
         color: var(--ink-soft);
         margin: 1.6rem 0 0.6rem;
       }
-      /* Lista de notas plegable (solo Informador y Mural) */
+      h2.resumen-title {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: normal;
+        text-transform: none;
+        color: var(--ink);
+        margin: 0;
+      }
+      /* Lista de notas plegable (solo Informador y Mural, cuando lleguen los capítulos) */
       .chapters-details {
         margin-top: 1.6rem;
       }
@@ -407,12 +499,6 @@
       }
       .chapter.active .badge { background: var(--accent); color: var(--accent-ink); }
       .chapter.active .go { background: var(--accent); color: var(--accent-ink); }
-      .hint {
-        margin: 1rem 0 0;
-        color: var(--ink-soft);
-        font-size: 0.85rem;
-        line-height: 1.45;
-      }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .chapter { transition: none; }
@@ -421,28 +507,38 @@
   </head>
   <body>
     <main>
+      <figure class="hero">
+        <img src="encabezado.jpg" alt="Portadas de El Informador, Mural, Milenio, El Diario NTR, El Occidental y Metrópoli, con el título Síntesis Digital" width="1179" height="497" />
+      </figure>
+      <h1 class="site-title">Síntesis Digital de Jalisco</h1>
+      <p class="site-date">Lunes 7 de diciembre de 2026</p>
+      <button type="button" class="play-all" id="play-all">Escuchar todo seguido</button>
+
       <nav class="menu" aria-label="Resúmenes disponibles">
         <span class="menu-label">Ir directo a un resumen</span>
         <ul>
-          <li><a href="#informador-2026-12-03">El Informador — 3 diciembre 2026</a></li>
-          <li><a href="#mural-2026-12-03">Mural — 3 diciembre 2026</a></li>
-          <li><a href="#antena-noticias-2026-12-03">Antena Noticias — 3 diciembre 2026</a></li>
-          <li><a href="#metropoli-2026-12-03">Metrópoli — 3 diciembre 2026</a></li>
-          <li><a href="#ntr-2026-12-03">NTR — 3 diciembre 2026</a></li>
-          <li><a href="#cronica-2026-12-03">Crónica — 3 diciembre 2026</a></li>
-          <li><a href="#indigo-2026-12-03">Reporte Índigo — 3 diciembre 2026</a></li>
-          <li><a href="#publimetro-2026-12-03">Publimetro — 3 diciembre 2026</a></li>
-          <li><a href="#milenio-2026-12-03">Milenio — 3 diciembre 2026</a></li>
+          <li><a href="#informador-2026-12-07" data-section="informador-2026-12-07"><span class="dot" style="background:#0057a8"></span>El Informador<span class="heard-mark">✓</span></a></li>
+          <li><a href="#mural-2026-12-07" data-section="mural-2026-12-07"><span class="dot" style="background:#c8102e"></span>Mural<span class="heard-mark">✓</span></a></li>
+          <li><a href="#milenio-2026-12-07" data-section="milenio-2026-12-07"><span class="dot" style="background:#14365d"></span>Milenio<span class="heard-mark">✓</span></a></li>
+          <li><a href="#ntr-2026-12-07" data-section="ntr-2026-12-07"><span class="dot" style="background:#7b2d8e"></span>NTR<span class="heard-mark">✓</span></a></li>
+          <li><a href="#occidental-2026-12-07" data-section="occidental-2026-12-07"><span class="dot" style="background:#e8590c"></span>El Occidental<span class="heard-mark">✓</span></a></li>
+          <li><a href="#metropoli-2026-12-07" data-section="metropoli-2026-12-07"><span class="dot" style="background:#2b8a3e"></span>Metrópoli<span class="heard-mark">✓</span></a></li>
+          <li><a href="#antena-noticias-2026-12-07" data-section="antena-noticias-2026-12-07"><span class="dot" style="background:#0e7490"></span>Antena Noticias<span class="heard-mark">✓</span></a></li>
+          <li><a href="#cronica-2026-12-07" data-section="cronica-2026-12-07"><span class="dot" style="background:#8a5a2b"></span>Crónica<span class="heard-mark">✓</span></a></li>
+          <li><a href="#quadratin-2026-12-07" data-section="quadratin-2026-12-07"><span class="dot" style="background:#555555"></span>Quadratín<span class="heard-mark">✓</span></a></li>
         </ul>
       </nav>
 
-      <!-- ============ RESUMEN 1: EL INFORMADOR, 3 DIC 2026 ============ -->
-      <section class="resumen" id="informador-2026-12-03" data-duration="593">
-        <div class="kicker">Síntesis jueves 3 diciembre 2026</div>
-        <h1 class="resumen-title">RESUMEN INFORMADOR</h1>
-        <p class="meta">El Informador. El resumen completo dura 9:53 y trae 3 noticias. Aprieta una y el audio salta directo a ella.</p>
+      <!-- ============ RESUMEN 1: EL INFORMADOR, 7 DIC 2026 ============ -->
+      <section class="resumen" id="informador-2026-12-07" data-duration="1104" style="--paper:#0057a8">
+        <div class="kicker">Síntesis lunes 7 diciembre 2026</div>
+        <div class="title-row">
+          <h2 class="resumen-title">RESUMEN INFORMADOR</h2>
+          <span class="heard-badge">✓ Escuchado</span>
+        </div>
+        <p class="meta">El Informador. El resumen completo dura 18:24 y trae 3 noticias. Aprieta una y el audio salta directo a ella.</p>
         <figure class="cover">
-          <img src="portada-informador.jpg" alt="Portada del periódico El Informador del jueves 3 de diciembre de 2026, con el titular «Avalan más recursos para desaparecidos»" width="828" height="1600" />
+          <img src="portada-informador.jpg" alt="Portada del periódico El Informador del lunes 7 de diciembre de 2026, con el titular «FIL cede estafeta a Buenos Aires en 2027»" width="276" height="546" />
         </figure>
 
         <div class="player-card">
@@ -460,10 +556,10 @@
               <span class="title"></span>
             </div>
           </div>
-          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="593" aria-valuenow="0" tabindex="0">
+          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="1104" aria-valuenow="0" tabindex="0">
             <div class="rail"><div class="fill"></div></div>
           </div>
-          <div class="times"><span class="t-now">0:00</span><span>9:53</span></div>
+          <div class="times"><span class="t-now">0:00</span><span>18:24</span></div>
           <div class="player-tools">
             <div class="speed" role="group" aria-label="Velocidad de reproducción">
               <span class="sp-label">Velocidad</span>
@@ -477,21 +573,22 @@
             </button>
           </div>
         </div>
-
         <details class="chapters-details">
           <summary><span>Ir directo a una noticia · 3 notas</span><span class="arrow" aria-hidden="true">▾</span></summary>
           <ul class="chapters"></ul>
         </details>
+      </section>
 
-              </section>
-
-      <!-- ============ RESUMEN 2: MURAL, 3 DIC 2026 ============ -->
-      <section class="resumen" id="mural-2026-12-03" data-duration="430">
-        <div class="kicker">Síntesis jueves 3 diciembre 2026</div>
-        <h1 class="resumen-title">RESUMEN MURAL</h1>
-        <p class="meta">Mural. El resumen completo dura 7:10 y trae 4 noticias. Aprieta una y el audio salta directo a ella.</p>
+      <!-- ============ RESUMEN 2: MURAL, 7 DIC 2026 ============ -->
+      <section class="resumen" id="mural-2026-12-07" data-duration="1135" style="--paper:#c8102e">
+        <div class="kicker">Síntesis lunes 7 diciembre 2026</div>
+        <div class="title-row">
+          <h2 class="resumen-title">RESUMEN MURAL</h2>
+          <span class="heard-badge">✓ Escuchado</span>
+        </div>
+        <p class="meta">Mural. El resumen completo dura 18:55 y trae 4 noticias. Aprieta una y el audio salta directo a ella.</p>
         <figure class="cover">
-          <img src="portada-mural.jpg" alt="Portada del periódico Mural del jueves 3 de diciembre de 2026, con el titular «Proyectan recorte a Instituto Electoral»" width="855" height="1600" />
+          <img src="portada-mural.jpg" alt="Portada del periódico Mural del lunes 7 de diciembre de 2026, con el titular «Asfixia 4T a plantas limpias»" width="284" height="536" />
         </figure>
 
         <div class="player-card">
@@ -509,10 +606,10 @@
               <span class="title"></span>
             </div>
           </div>
-          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="430" aria-valuenow="0" tabindex="0">
+          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="1135" aria-valuenow="0" tabindex="0">
             <div class="rail"><div class="fill"></div></div>
           </div>
-          <div class="times"><span class="t-now">0:00</span><span>7:10</span></div>
+          <div class="times"><span class="t-now">0:00</span><span>18:55</span></div>
           <div class="player-tools">
             <div class="speed" role="group" aria-label="Velocidad de reproducción">
               <span class="sp-label">Velocidad</span>
@@ -526,228 +623,23 @@
             </button>
           </div>
         </div>
-
         <details class="chapters-details">
           <summary><span>Ir directo a una noticia · 4 notas</span><span class="arrow" aria-hidden="true">▾</span></summary>
           <ul class="chapters"></ul>
         </details>
-
-              </section>
-
-      <!-- ============ RESUMEN: RESUMEN ANTENA NOTICIAS, 3 DIC 2026 (formato simple, solo audio) ============ -->
-      <section class="resumen" id="antena-noticias-2026-12-03" data-duration="175">
-        <div class="kicker">Síntesis jueves 3 diciembre 2026</div>
-        <h1 class="resumen-title">RESUMEN ANTENA NOTICIAS</h1>
-
-        <div class="player-card">
-          <audio preload="metadata">
-            <source src="resumen-antena-noticias.m4a" type="audio/mp4" />
-            Tu navegador no puede reproducir este audio.
-          </audio>
-          <div class="controls">
-            <button type="button" class="play-btn" aria-label="Reproducir">
-              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-            </button>
-            <div class="now">
-              <span class="label">Vas en</span>
-              <span class="title">RESUMEN ANTENA NOTICIAS</span>
-            </div>
-          </div>
-          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="175" aria-valuenow="0" tabindex="0">
-            <div class="rail"><div class="fill"></div></div>
-          </div>
-          <div class="times"><span class="t-now">0:00</span><span>2:55</span></div>
-          <div class="player-tools">
-            <div class="speed" role="group" aria-label="Velocidad de reproducción">
-              <span class="sp-label">Velocidad</span>
-              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
-              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
-              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
-            </div>
-          </div>
-        </div>
       </section>
 
-      <!-- ============ RESUMEN: RESUMEN METRÓPOLI, 3 DIC 2026 (formato simple, solo audio) ============ -->
-      <section class="resumen" id="metropoli-2026-12-03" data-duration="27">
-        <div class="kicker">Síntesis jueves 3 diciembre 2026</div>
-        <h1 class="resumen-title">RESUMEN METRÓPOLI</h1>
-
-        <div class="player-card">
-          <audio preload="metadata">
-            <source src="resumen-metropoli.m4a" type="audio/mp4" />
-            Tu navegador no puede reproducir este audio.
-          </audio>
-          <div class="controls">
-            <button type="button" class="play-btn" aria-label="Reproducir">
-              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-            </button>
-            <div class="now">
-              <span class="label">Vas en</span>
-              <span class="title">RESUMEN METRÓPOLI</span>
-            </div>
-          </div>
-          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0" tabindex="0">
-            <div class="rail"><div class="fill"></div></div>
-          </div>
-          <div class="times"><span class="t-now">0:00</span><span>0:27</span></div>
-          <div class="player-tools">
-            <div class="speed" role="group" aria-label="Velocidad de reproducción">
-              <span class="sp-label">Velocidad</span>
-              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
-              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
-              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
-            </div>
-          </div>
+      <!-- ============ RESUMEN 3: MILENIO, 7 DIC 2026 ============ -->
+      <section class="resumen" id="milenio-2026-12-07" data-duration="407" style="--paper:#14365d">
+        <div class="kicker">Síntesis lunes 7 diciembre 2026</div>
+        <div class="title-row">
+          <h2 class="resumen-title">RESUMEN MILENIO</h2>
+          <span class="heard-badge">✓ Escuchado</span>
         </div>
-      </section>
-
-      <!-- ============ RESUMEN: RESUMEN NTR, 3 DIC 2026 (formato simple, solo audio) ============ -->
-      <section class="resumen" id="ntr-2026-12-03" data-duration="403">
-        <div class="kicker">Síntesis jueves 3 diciembre 2026</div>
-        <h1 class="resumen-title">RESUMEN NTR</h1>
-
-        <div class="player-card">
-          <audio preload="metadata">
-            <source src="resumen-ntr.m4a" type="audio/mp4" />
-            Tu navegador no puede reproducir este audio.
-          </audio>
-          <div class="controls">
-            <button type="button" class="play-btn" aria-label="Reproducir">
-              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-            </button>
-            <div class="now">
-              <span class="label">Vas en</span>
-              <span class="title">RESUMEN NTR</span>
-            </div>
-          </div>
-          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="403" aria-valuenow="0" tabindex="0">
-            <div class="rail"><div class="fill"></div></div>
-          </div>
-          <div class="times"><span class="t-now">0:00</span><span>6:43</span></div>
-          <div class="player-tools">
-            <div class="speed" role="group" aria-label="Velocidad de reproducción">
-              <span class="sp-label">Velocidad</span>
-              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
-              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
-              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ RESUMEN: RESUMEN CRÓNICA, 3 DIC 2026 (formato simple, solo audio) ============ -->
-      <section class="resumen" id="cronica-2026-12-03" data-duration="161">
-        <div class="kicker">Síntesis jueves 3 diciembre 2026</div>
-        <h1 class="resumen-title">RESUMEN CRÓNICA</h1>
-
-        <div class="player-card">
-          <audio preload="metadata">
-            <source src="resumen-cronica.m4a" type="audio/mp4" />
-            Tu navegador no puede reproducir este audio.
-          </audio>
-          <div class="controls">
-            <button type="button" class="play-btn" aria-label="Reproducir">
-              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-            </button>
-            <div class="now">
-              <span class="label">Vas en</span>
-              <span class="title">RESUMEN CRÓNICA</span>
-            </div>
-          </div>
-          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="161" aria-valuenow="0" tabindex="0">
-            <div class="rail"><div class="fill"></div></div>
-          </div>
-          <div class="times"><span class="t-now">0:00</span><span>2:41</span></div>
-          <div class="player-tools">
-            <div class="speed" role="group" aria-label="Velocidad de reproducción">
-              <span class="sp-label">Velocidad</span>
-              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
-              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
-              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ RESUMEN: RESUMEN REPORTE ÍNDIGO, 3 DIC 2026 (formato simple, solo audio) ============ -->
-      <section class="resumen" id="indigo-2026-12-03" data-duration="48">
-        <div class="kicker">Síntesis jueves 3 diciembre 2026</div>
-        <h1 class="resumen-title">RESUMEN REPORTE ÍNDIGO</h1>
-
-        <div class="player-card">
-          <audio preload="metadata">
-            <source src="resumen-indigo.m4a" type="audio/mp4" />
-            Tu navegador no puede reproducir este audio.
-          </audio>
-          <div class="controls">
-            <button type="button" class="play-btn" aria-label="Reproducir">
-              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-            </button>
-            <div class="now">
-              <span class="label">Vas en</span>
-              <span class="title">RESUMEN REPORTE ÍNDIGO</span>
-            </div>
-          </div>
-          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0" tabindex="0">
-            <div class="rail"><div class="fill"></div></div>
-          </div>
-          <div class="times"><span class="t-now">0:00</span><span>0:48</span></div>
-          <div class="player-tools">
-            <div class="speed" role="group" aria-label="Velocidad de reproducción">
-              <span class="sp-label">Velocidad</span>
-              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
-              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
-              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ RESUMEN: RESUMEN PUBLIMETRO, 3 DIC 2026 (formato simple, solo audio) ============ -->
-      <section class="resumen" id="publimetro-2026-12-03" data-duration="62">
-        <div class="kicker">Síntesis jueves 3 diciembre 2026</div>
-        <h1 class="resumen-title">RESUMEN PUBLIMETRO</h1>
-
-        <div class="player-card">
-          <audio preload="metadata">
-            <source src="resumen-publimetro.m4a" type="audio/mp4" />
-            Tu navegador no puede reproducir este audio.
-          </audio>
-          <div class="controls">
-            <button type="button" class="play-btn" aria-label="Reproducir">
-              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-            </button>
-            <div class="now">
-              <span class="label">Vas en</span>
-              <span class="title">RESUMEN PUBLIMETRO</span>
-            </div>
-          </div>
-          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="62" aria-valuenow="0" tabindex="0">
-            <div class="rail"><div class="fill"></div></div>
-          </div>
-          <div class="times"><span class="t-now">0:00</span><span>1:02</span></div>
-          <div class="player-tools">
-            <div class="speed" role="group" aria-label="Velocidad de reproducción">
-              <span class="sp-label">Velocidad</span>
-              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
-              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
-              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ RESUMEN: RESUMEN MILENIO, 3 DIC 2026 (formato simple, solo audio) ============ -->
-      <section class="resumen" id="milenio-2026-12-03" data-duration="77">
-        <div class="kicker">Síntesis jueves 3 diciembre 2026</div>
-        <h1 class="resumen-title">RESUMEN MILENIO</h1>
+        <p class="meta">Esquer es nuevo delegado nacional y coordinador de campañas de MC.</p>
+        <figure class="cover">
+          <img src="portada-milenio.jpg" alt="Portada del periódico Milenio del lunes 7 de diciembre de 2026, con el titular «Esquer es nuevo delegado nacional y coordinador de campañas de MC»" width="399" height="543" />
+        </figure>
 
         <div class="player-card">
           <audio preload="metadata">
@@ -764,10 +656,245 @@
               <span class="title">RESUMEN MILENIO</span>
             </div>
           </div>
-          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="77" aria-valuenow="0" tabindex="0">
+          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="407" aria-valuenow="0" tabindex="0">
             <div class="rail"><div class="fill"></div></div>
           </div>
-          <div class="times"><span class="t-now">0:00</span><span>1:17</span></div>
+          <div class="times"><span class="t-now">0:00</span><span>6:47</span></div>
+          <div class="player-tools">
+            <div class="speed" role="group" aria-label="Velocidad de reproducción">
+              <span class="sp-label">Velocidad</span>
+              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
+              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
+              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESUMEN 4: NTR, 7 DIC 2026 ============ -->
+      <section class="resumen" id="ntr-2026-12-07" data-duration="51" style="--paper:#7b2d8e">
+        <div class="kicker">Síntesis lunes 7 diciembre 2026</div>
+        <div class="title-row">
+          <h2 class="resumen-title">RESUMEN NTR</h2>
+          <span class="heard-badge">✓ Escuchado</span>
+        </div>
+        <p class="meta">La FIL 40 supera el millón de asistentes.</p>
+
+        <div class="player-card">
+          <audio preload="metadata">
+            <source src="resumen-ntr.m4a" type="audio/mp4" />
+            Tu navegador no puede reproducir este audio.
+          </audio>
+          <div class="controls">
+            <button type="button" class="play-btn" aria-label="Reproducir">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <div class="now">
+              <span class="label">Vas en</span>
+              <span class="title">RESUMEN NTR</span>
+            </div>
+          </div>
+          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="51" aria-valuenow="0" tabindex="0">
+            <div class="rail"><div class="fill"></div></div>
+          </div>
+          <div class="times"><span class="t-now">0:00</span><span>0:51</span></div>
+          <div class="player-tools">
+            <div class="speed" role="group" aria-label="Velocidad de reproducción">
+              <span class="sp-label">Velocidad</span>
+              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
+              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
+              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESUMEN 5: EL OCCIDENTAL, 7 DIC 2026 ============ -->
+      <section class="resumen" id="occidental-2026-12-07" data-duration="58" style="--paper:#e8590c">
+        <div class="kicker">Síntesis lunes 7 diciembre 2026</div>
+        <div class="title-row">
+          <h2 class="resumen-title">RESUMEN EL OCCIDENTAL</h2>
+          <span class="heard-badge">✓ Escuchado</span>
+        </div>
+        <p class="meta">La Minerva navideña y el tema de los migrantes.</p>
+        <!-- PORTADA HD: se inserta aquí cuando llegue la foto -->
+
+        <div class="player-card">
+          <audio preload="metadata">
+            <source src="resumen-occidental.m4a" type="audio/mp4" />
+            Tu navegador no puede reproducir este audio.
+          </audio>
+          <div class="controls">
+            <button type="button" class="play-btn" aria-label="Reproducir">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <div class="now">
+              <span class="label">Vas en</span>
+              <span class="title">RESUMEN EL OCCIDENTAL</span>
+            </div>
+          </div>
+          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="58" aria-valuenow="0" tabindex="0">
+            <div class="rail"><div class="fill"></div></div>
+          </div>
+          <div class="times"><span class="t-now">0:00</span><span>0:58</span></div>
+          <div class="player-tools">
+            <div class="speed" role="group" aria-label="Velocidad de reproducción">
+              <span class="sp-label">Velocidad</span>
+              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
+              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
+              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESUMEN 6: METRÓPOLI, 7 DIC 2026 ============ -->
+      <section class="resumen" id="metropoli-2026-12-07" data-duration="41" style="--paper:#2b8a3e">
+        <div class="kicker">Síntesis lunes 7 diciembre 2026</div>
+        <div class="title-row">
+          <h2 class="resumen-title">RESUMEN METRÓPOLI</h2>
+          <span class="heard-badge">✓ Escuchado</span>
+        </div>
+        <p class="meta">Jalisco busca conectar sus registros forenses con la FGR.</p>
+
+        <div class="player-card">
+          <audio preload="metadata">
+            <source src="resumen-metropoli.m4a" type="audio/mp4" />
+            Tu navegador no puede reproducir este audio.
+          </audio>
+          <div class="controls">
+            <button type="button" class="play-btn" aria-label="Reproducir">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <div class="now">
+              <span class="label">Vas en</span>
+              <span class="title">RESUMEN METRÓPOLI</span>
+            </div>
+          </div>
+          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="41" aria-valuenow="0" tabindex="0">
+            <div class="rail"><div class="fill"></div></div>
+          </div>
+          <div class="times"><span class="t-now">0:00</span><span>0:41</span></div>
+          <div class="player-tools">
+            <div class="speed" role="group" aria-label="Velocidad de reproducción">
+              <span class="sp-label">Velocidad</span>
+              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
+              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
+              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESUMEN 7: ANTENA NOTICIAS, 7 DIC 2026 ============ -->
+      <section class="resumen" id="antena-noticias-2026-12-07" data-duration="53" style="--paper:#0e7490">
+        <div class="kicker">Síntesis lunes 7 diciembre 2026</div>
+        <div class="title-row">
+          <h2 class="resumen-title">RESUMEN ANTENA NOTICIAS</h2>
+          <span class="heard-badge">✓ Escuchado</span>
+        </div>
+        <p class="meta">¡La FIL del millón!</p>
+
+        <div class="player-card">
+          <audio preload="metadata">
+            <source src="resumen-antena-noticias.m4a" type="audio/mp4" />
+            Tu navegador no puede reproducir este audio.
+          </audio>
+          <div class="controls">
+            <button type="button" class="play-btn" aria-label="Reproducir">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <div class="now">
+              <span class="label">Vas en</span>
+              <span class="title">RESUMEN ANTENA NOTICIAS</span>
+            </div>
+          </div>
+          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="53" aria-valuenow="0" tabindex="0">
+            <div class="rail"><div class="fill"></div></div>
+          </div>
+          <div class="times"><span class="t-now">0:00</span><span>0:53</span></div>
+          <div class="player-tools">
+            <div class="speed" role="group" aria-label="Velocidad de reproducción">
+              <span class="sp-label">Velocidad</span>
+              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
+              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
+              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESUMEN 8: CRÓNICA, 7 DIC 2026 ============ -->
+      <section class="resumen" id="cronica-2026-12-07" data-duration="29" style="--paper:#8a5a2b">
+        <div class="kicker">Síntesis lunes 7 diciembre 2026</div>
+        <div class="title-row">
+          <h2 class="resumen-title">RESUMEN CRÓNICA</h2>
+          <span class="heard-badge">✓ Escuchado</span>
+        </div>
+        <p class="meta">Trata a Rusia: todo se esfuma tras enviar a un grupo de mexicanos.</p>
+
+        <div class="player-card">
+          <audio preload="metadata">
+            <source src="resumen-cronica.m4a" type="audio/mp4" />
+            Tu navegador no puede reproducir este audio.
+          </audio>
+          <div class="controls">
+            <button type="button" class="play-btn" aria-label="Reproducir">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <div class="now">
+              <span class="label">Vas en</span>
+              <span class="title">RESUMEN CRÓNICA</span>
+            </div>
+          </div>
+          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="29" aria-valuenow="0" tabindex="0">
+            <div class="rail"><div class="fill"></div></div>
+          </div>
+          <div class="times"><span class="t-now">0:00</span><span>0:29</span></div>
+          <div class="player-tools">
+            <div class="speed" role="group" aria-label="Velocidad de reproducción">
+              <span class="sp-label">Velocidad</span>
+              <button type="button" class="sp-btn on" data-rate="1" aria-label="Velocidad normal, 1x">1x</button>
+              <button type="button" class="sp-btn" data-rate="1.5" aria-label="Velocidad 1.5x">1.5x</button>
+              <button type="button" class="sp-btn" data-rate="2" aria-label="Velocidad 2x">2x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESUMEN 9: QUADRATÍN, 7 DIC 2026 ============ -->
+      <section class="resumen" id="quadratin-2026-12-07" data-duration="33" style="--paper:#555555">
+        <div class="kicker">Síntesis lunes 7 diciembre 2026</div>
+        <div class="title-row">
+          <h2 class="resumen-title">RESUMEN QUADRATÍN</h2>
+          <span class="heard-badge">✓ Escuchado</span>
+        </div>
+        <p class="meta">Chivas está en la final y sueña con ser campeón; bienvenida, Buenos Aires.</p>
+
+        <div class="player-card">
+          <audio preload="metadata">
+            <source src="resumen-quadratin.m4a" type="audio/mp4" />
+            Tu navegador no puede reproducir este audio.
+          </audio>
+          <div class="controls">
+            <button type="button" class="play-btn" aria-label="Reproducir">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <div class="now">
+              <span class="label">Vas en</span>
+              <span class="title">RESUMEN QUADRATÍN</span>
+            </div>
+          </div>
+          <div class="scrub" role="slider" aria-label="Posición del audio" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0" tabindex="0">
+            <div class="rail"><div class="fill"></div></div>
+          </div>
+          <div class="times"><span class="t-now">0:00</span><span>0:33</span></div>
           <div class="player-tools">
             <div class="speed" role="group" aria-label="Velocidad de reproducción">
               <span class="sp-label">Velocidad</span>
@@ -781,41 +908,144 @@
     </main>
 
     <script>
+      // Orden de las secciones en la página, igual que en el menú.
+      var SECTION_ORDER = [
+        "informador-2026-12-07",
+        "mural-2026-12-07",
+        "milenio-2026-12-07",
+        "ntr-2026-12-07",
+        "occidental-2026-12-07",
+        "metropoli-2026-12-07",
+        "antena-noticias-2026-12-07",
+        "cronica-2026-12-07",
+        "quadratin-2026-12-07"
+      ];
+
       // Capítulos por resumen, en el mismo orden que las secciones de la página.
       var SUMMARIES = [
         {
-          id: "informador-2026-12-03",
+          id: "informador-2026-12-07",
           chapters: [
-            { t: 0, label: "00:00", title: "AVALAN MÁS RECURSOS PARA DESAPARECIDOS",
-              desc: "El Gobierno de Jalisco destinará 2,530 millones de pesos al sistema de búsqueda de personas desaparecidas en 2027, tras reunirse con colectivos y familiares." },
-            { t: 189, label: "03:09", title: "JOSEFINA LICITRA RECIBE PREMIO SOR JUANA Y REIVINDICA LA LITERATURA FRENTE A LA VIOLENCIA",
-              desc: "La escritora argentina Josefina Licitra recibió el Premio de Literatura Sor Juana Inés de la Cruz 2026 por su novela «Crac», en el marco de la FIL, y reivindicó la literatura frente a la violencia." },
-            { t: 466, label: "07:46", title: "ÁLVAREZ PULIDO IMPULSA EXPANSIÓN DE LA INFRAESTRUCTURA JUDICIAL EN JALISCO",
-              desc: "Se colocó la primera piedra del nuevo Centro de Justicia de Tlajomulco, con 8 salas de oralidad; también se ampliará la cobertura judicial en El Salto y Arandas." }
+            { t: 0, label: "00:00", title: "FIL CEDE ESTAFETA A BUENOS AIRES 2027",
+              desc: "La FIL Guadalajara cede la estafeta a Buenos Aires para 2027." },
+            { t: 187, label: "03:07", title: "CHIVAS SUFRE PERO CONSIGUE SU PASE A LA FINAL Y BUSCARÁ LA 13 ANTE CRUZ AZUL",
+              desc: "Chivas sufre, pero consigue su pase a la final y buscará la 13 ante Cruz Azul." },
+            { t: 333, label: "05:33", title: "MARCHAN POR UN INE AUTÓNOMO Y PIDEN VIGILAR ELECCIONES DEL SIGUIENTE AÑO",
+              desc: "Marchan por un INE autónomo y piden vigilar las elecciones del siguiente año." }
           ]
         },
         {
-          id: "mural-2026-12-03",
+          id: "mural-2026-12-07",
           chapters: [
-            { t: 0, label: "00:00", title: "PROYECTAN RECORTE A INSTITUTO ELECTORAL",
-              desc: "El IEPC solicitó 1,664 millones de pesos para 2027 y el Gobierno de Jalisco le asigna solo el 39%, 647.5 millones, que no alcanzarían ni para organizar las elecciones." },
-            { t: 146, label: "02:26", title: "AVALA TRIBUNAL SPOT QUE CRITICA NARCOGOBIERNO",
-              desc: "El Tribunal Electoral determinó que el PAN no cometió falta al difundir el spot «Nos traicionaron», donde afirma que el gobierno entregó el poder al crimen organizado." },
-            { t: 261, label: "04:21", title: "CAE POR EXTORSIÓN ALCALDESA MORENISTA",
-              desc: "La Fiscalía del Estado de México detuvo a Michelle Núñez Ponce, alcaldesa morenista de Valle de Bravo, acusada de extorsión." },
-            { t: 335, label: "05:35", title: "PIDEN CUIDAR USO QUE DAN MENORES A REDES",
-              desc: "El Secretario de Educación Jalisco pidió a padres y jóvenes cuidar el uso que dan los menores a las redes, ante ofertas engañosas que los ponen en riesgo." }
+            { t: 0, label: "00:00", title: "ASFIXIA 4T A PLANTAS LIMPIAS",
+              desc: "Señalan que la 4T asfixia a las plantas de energía limpia." },
+            { t: 193, label: "03:13", title: "CASTIGAN EN GASTO 2027 A TONALÁ - SERGIO CHÁVEZ",
+              desc: "Castigan en el gasto 2027 a Tonalá, señala Sergio Chávez." },
+            { t: 320, label: "05:20", title: "SALEN CIUDADANOS EN DEFENSA DEL INE",
+              desc: "Salen ciudadanos en defensa del INE." },
+            { t: 440, label: "07:20", title: "SUPERA LA FIL GDL EL MILLÓN DE VISITANTES",
+              desc: "La FIL Guadalajara supera el millón de visitantes." }
           ]
         }
       ];
 
       var allPlayers = [];
+      var playersById = {};
 
       function fmt(s) {
         s = Math.max(0, Math.floor(s));
         var m = Math.floor(s / 60);
         var r = s % 60;
         return m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      // ---- Lo ya escuchado: palomita en la sección y en el menú, guardada ----
+      function listenedKey(id) {
+        return "sintesis-2026-12-07-escuchado-" + id;
+      }
+
+      function markListened(section) {
+        var id = section.id;
+        section.classList.add("listened");
+        try { localStorage.setItem(listenedKey(id), "1"); } catch (e) {}
+        var link = document.querySelector('.menu a[data-section="' + id + '"]');
+        if (link) link.classList.add("listened");
+      }
+
+      function restoreListened() {
+        SECTION_ORDER.forEach(function (id) {
+          var section = document.getElementById(id);
+          if (!section) return;
+          var v = null;
+          try { v = localStorage.getItem(listenedKey(id)); } catch (e) {}
+          if (v) {
+            section.classList.add("listened");
+            var link = document.querySelector('.menu a[data-section="' + id + '"]');
+            if (link) link.classList.add("listened");
+          }
+        });
+      }
+
+      // ---- Escuchar todo seguido: reproduce los 9 audios uno tras otro ----
+      var playAllBtn = document.getElementById("play-all");
+      var playAll = { active: false, index: 0 };
+
+      function playAllStop() {
+        playAll.active = false;
+        playAllBtn.textContent = "Escuchar todo seguido";
+        playAllBtn.classList.remove("active");
+      }
+
+      function playSectionAt(i) {
+        var id = SECTION_ORDER[i];
+        var entry = playersById[id];
+        if (!entry) { playAllStop(); return; }
+        var player = entry.audio;
+        entry.section.scrollIntoView({ behavior: "smooth", block: "start" });
+        allPlayers.forEach(function (p) {
+          if (p !== player && !p.paused) p.pause();
+        });
+        if (player.ended) player.currentTime = 0;
+        var pr = player.play();
+        if (pr && pr.catch) pr.catch(function () { playAllStop(); });
+      }
+
+      function playAllStart() {
+        playAll.active = true;
+        playAll.index = 0;
+        playAllBtn.textContent = "Detener";
+        playAllBtn.classList.add("active");
+        playSectionAt(0);
+      }
+
+      playAllBtn.addEventListener("click", function () {
+        if (playAll.active) {
+          var entry = playersById[SECTION_ORDER[playAll.index]];
+          if (entry && !entry.audio.paused) entry.audio.pause();
+          playAllStop();
+        } else {
+          playAllStart();
+        }
+      });
+
+      // Se llama cuando termina un audio: marca el resumen como escuchado y,
+      // si la cola de "Escuchar todo seguido" está activa, avanza al siguiente.
+      function onPlayerEnded(section) {
+        markListened(section);
+        if (!playAll.active) return;
+        var i = SECTION_ORDER.indexOf(section.id);
+        if (i === -1 || i + 1 >= SECTION_ORDER.length) { playAllStop(); return; }
+        playAll.index = i + 1;
+        playSectionAt(playAll.index);
+      }
+
+      // Si el usuario pausa manualmente el audio que va sonando en la cola,
+      // la cola se detiene. El evento 'pause' no se dispara al terminar un
+      // audio, y se ignora si el audio ya terminó.
+      function onPlayerPaused(player) {
+        if (!playAll.active || player.ended) return;
+        var entry = playersById[SECTION_ORDER[playAll.index]];
+        if (entry && entry.audio === player) playAllStop();
       }
 
       function initPlayer(section, chapters) {
@@ -923,6 +1153,8 @@
         player.addEventListener("play", refresh);
         player.addEventListener("pause", refresh);
         player.addEventListener("ended", refresh);
+        player.addEventListener("ended", function () { onPlayerEnded(section); });
+        player.addEventListener("pause", function () { onPlayerPaused(player); });
         player.addEventListener("loadedmetadata", refresh);
 
         function seekFromEvent(e) {
@@ -948,12 +1180,13 @@
         });
 
         allPlayers.push(player);
+        playersById[section.id] = { audio: player, section: section };
         refresh();
       }
 
 
       // Reproductor simple (sin capítulos): título + audio. Se usa para los
-      // resúmenes nuevos en formato simple; no toca initPlayer ni SUMMARIES.
+      // resúmenes en formato simple; no toca initPlayer.
       function initSimplePlayer(section) {
         var duration = parseFloat(section.getAttribute("data-duration")) || 0;
         var player = section.querySelector("audio");
@@ -1002,6 +1235,8 @@
         player.addEventListener("play", refresh);
         player.addEventListener("pause", refresh);
         player.addEventListener("ended", refresh);
+        player.addEventListener("ended", function () { onPlayerEnded(section); });
+        player.addEventListener("pause", function () { onPlayerPaused(player); });
         player.addEventListener("loadedmetadata", refresh);
 
         function seekFromEvent(e) {
@@ -1027,10 +1262,11 @@
         });
 
         allPlayers.push(player);
+        playersById[section.id] = { audio: player, section: section };
         refresh();
       }
 
-      ["antena-noticias-2026-12-03", "metropoli-2026-12-03", "ntr-2026-12-03", "cronica-2026-12-03", "indigo-2026-12-03", "publimetro-2026-12-03", "milenio-2026-12-03"].forEach(function (id) {
+      ["milenio-2026-12-07", "ntr-2026-12-07", "occidental-2026-12-07", "metropoli-2026-12-07", "antena-noticias-2026-12-07", "cronica-2026-12-07", "quadratin-2026-12-07"].forEach(function (id) {
         var section = document.getElementById(id);
         if (section) initSimplePlayer(section);
       });
@@ -1039,6 +1275,8 @@
         var section = document.getElementById(s.id);
         if (section) initPlayer(section, s.chapters);
       });
+
+      restoreListened();
     </script>
   </body>
 </html>
